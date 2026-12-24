@@ -1,0 +1,37 @@
+
+# Dependências
+node_modules/
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Arquivos compilados
+dist/
+build/
+
+# Logs e arquivos temporários
+*.log
+.DS_Store
+
+# Prisma - código gerado
+server/src/generated/
+
+# Uploads privados dos usuários
+uploads/
+
+# Chaves e certificados
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Bancos de dados e backups locais
+*.dump
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+backup/
+backups/
