@@ -1,0 +1,138 @@
+/* Configurações > Acessibilidade */
+
+/* ---- Interruptores (ativar/desativar VLibras e SeeB) ---- */
+
+.a11y-switch-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.a11y-switch-list > li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+/* A linha inteira é clicável (área de toque de pelo menos 44px) */
+.a11y-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 56px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+.a11y-switch__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.a11y-switch__name {
+  font-weight: 700;
+}
+
+.a11y-switch__desc {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* Texto "Ativado/Desativado": o estado não depende só da cor */
+.a11y-switch__state {
+  flex-shrink: 0;
+  min-width: 5.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+.a11y-switch__control {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+/* O campo de verdade fica por cima do desenho, invisível: teclado e leitores de tela funcionam */
+.a11y-switch__input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.a11y-switch__track {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 28px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--color-switch-off);
+  transition: background 0.2s ease;
+}
+
+.a11y-switch__track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.a11y-switch__input:checked + .a11y-switch__track {
+  background: var(--color-primary);
+}
+
+.a11y-switch__input:checked + .a11y-switch__track::after {
+  transform: translateX(20px);
+}
+
+.a11y-switch__input:focus-visible + .a11y-switch__track {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .a11y-switch__track {
+    border-color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a11y-switch__track,
+  .a11y-switch__track::after {
+    transition: none;
+  }
+}
+
+/* Celular estreito: o texto ocupa a largura toda; embaixo ficam o estado (à esquerda) e o interruptor (à direita) */
+@media (max-width: 480px) {
+  .a11y-switch {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 10px;
+  }
+
+  .a11y-switch__text {
+    grid-column: 1 / -1;
+  }
+
+  .a11y-switch__state {
+    min-width: 0;
+    text-align: left;
+  }
+}

@@ -1,0 +1,283 @@
+/* ---------- Moldura: lista + opção escolhida ---------- */
+
+.settings {
+  min-height: 100%;
+}
+
+/* Desktop: lista à esquerda, opção escolhida à direita */
+.settings--split {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  align-items: start;
+  min-height: 100dvh;
+}
+
+.settings__menu {
+  position: sticky;
+  top: 0;
+  max-height: 100dvh;
+  overflow-y: auto;
+  border-right: 1px solid var(--color-border);
+}
+
+.settings__detail {
+  min-width: 0;
+}
+
+/* ---------- Lista de grupos ---------- */
+
+.settings-menu {
+  padding: var(--space-lg) 0 var(--space-xl);
+}
+
+.settings-menu__title {
+  margin: 0;
+  padding: 0 var(--space-md) var(--space-md);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+/* No celular o cabeçalho do app já mostra a marca; o título da lista fica mais discreto */
+@media (max-width: 767px) {
+  .settings-menu {
+    padding-top: var(--space-md);
+  }
+}
+
+.settings-menu__group {
+  margin-top: var(--space-md);
+}
+
+.settings-menu__group-title {
+  margin: 0;
+  padding: 8px var(--space-md);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.settings-menu__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px var(--space-md);
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.settings-menu__item:hover {
+  background: var(--color-hover);
+}
+
+.settings-menu__item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* Opção aberta (aparece quando a lista fica ao lado da opção, no desktop) */
+.settings-menu__item.is-active {
+  background: var(--color-surface);
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+.settings-menu__icon {
+  flex-shrink: 0;
+}
+
+.settings-menu__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Rótulo e "Em breve" na mesma linha; em lista estreita o selo desce para a linha de baixo */
+.settings-menu__label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+
+.settings-menu__label {
+  font-weight: 600;
+}
+
+.settings-menu__desc {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.settings-menu__badge {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 2px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.settings-menu__chevron {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.settings-menu__item--danger {
+  color: var(--color-error);
+}
+
+/* ---------- Subpágina ---------- */
+
+.settings-page__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 var(--space-md) 0 8px;
+}
+
+.settings-page__back {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--color-text);
+}
+
+.settings-page__back:hover {
+  background: var(--color-hover);
+}
+
+.settings-page__back:focus-visible {
+  outline: 2px solid var(--color-primary);
+}
+
+.settings-page__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.settings-page__body {
+  padding: var(--space-md);
+}
+
+/* Desktop: a lista já está ao lado, então não há seta de voltar */
+@media (min-width: 1100px) {
+  .settings-page__back {
+    display: none;
+  }
+
+  .settings-page__header {
+    padding-left: var(--space-md);
+  }
+}
+
+/* ---------- Cartão de uma subpágina (Acessibilidade, Aparência) ---------- */
+
+.settings-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.settings-card__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.settings-card__text {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.settings-card .settings-notice {
+  margin: 0;
+}
+
+/* ---------- Botões e avisos usados nas subpáginas ---------- */
+
+.settings-btn {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.settings-btn:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.settings-btn--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.settings-btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.settings-btn--secondary {
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.settings-btn--secondary:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+.settings-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.settings-notice {
+  margin: 0 0 var(--space-md);
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  line-height: 1.45;
+}
+
+.settings-notice--error {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.settings-notice--success {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.settings-notice__action {
+  margin-top: 8px;
+}

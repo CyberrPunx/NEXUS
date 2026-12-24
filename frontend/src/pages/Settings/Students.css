@@ -1,0 +1,279 @@
+/* Administração > Alunos */
+
+.students__intro {
+  margin: 0 0 var(--space-md);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.students__banner {
+  margin-bottom: var(--space-md);
+}
+
+.students__banner:focus {
+  outline: none;
+}
+
+.students__banner:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Filtros */
+.students__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.students__filter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.students__filter--grow {
+  flex: 1 1 240px;
+}
+
+.students__label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.students__input {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.students__input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
+  background: var(--color-surface-focus);
+}
+
+.students__status {
+  margin: var(--space-md) 0 0;
+  color: var(--color-text-muted);
+}
+
+/* Resultado */
+.students__results--loading {
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+.students__count {
+  margin: 0 0 var(--space-md);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.students__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.students__item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.students__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.students__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.students__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.students__meta {
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.students__badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.students__badge--ativo {
+  background: rgba(46, 160, 67, 0.2);
+  color: var(--color-success);
+}
+
+.students__badge--suspenso {
+  background: rgba(244, 67, 54, 0.2);
+  color: var(--color-error);
+}
+
+.students__badge--desativada {
+  background: rgba(176, 190, 197, 0.2);
+  color: var(--color-text-muted);
+}
+
+.students__deactivated {
+  margin: 8px 0 0 58px; /* alinha com o texto (avatar 44 + espaço 14) */
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.students__row > .settings-btn {
+  flex-shrink: 0;
+}
+
+.settings-btn.students__danger {
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+/* Motivo da suspensão atual */
+.students__suspension {
+  margin: 10px 0 0 58px; /* alinha com o texto (avatar 44 + espaço 14) */
+  padding: 10px 12px;
+  border-left: 3px solid var(--color-error);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--color-surface);
+}
+
+.students__suspension-meta {
+  margin: 0 0 4px;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.students__reason {
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Paginação */
+.students__pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: var(--space-md);
+}
+
+.students__pager-text {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Modal */
+.students__modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.students__modal-text {
+  margin: 0 0 var(--space-sm, 8px);
+  line-height: 1.5;
+}
+
+.students__textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.students__textarea:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
+  background: var(--color-surface-focus);
+}
+
+.students__textarea[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.students__textarea-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.students__help,
+.students__counter {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.students__field-error {
+  margin: 0;
+  color: var(--color-error);
+  font-size: 0.9rem;
+}
+
+.students__modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.settings-btn.students__confirm-danger {
+  background: var(--color-error);
+  border-color: var(--color-error);
+  color: var(--color-on-error); /* texto escuro: branco sobre o rosa do erro não tem contraste suficiente */
+}
+
+/* Celular: botão embaixo das informações, para o nome não ficar espremido */
+@media (max-width: 520px) {
+  .students__row {
+    flex-wrap: wrap;
+  }
+
+  .students__info {
+    flex-basis: calc(100% - 58px);
+  }
+
+  .students__row > .settings-btn {
+    margin-left: 58px;
+  }
+
+  .students__suspension,
+  .students__deactivated {
+    margin-left: 0;
+  }
+}

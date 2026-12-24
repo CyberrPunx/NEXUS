@@ -1,0 +1,168 @@
+/* Configurações > Aparência (o cartão em si é o .settings-card, de Settings.css) */
+
+.theme-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.theme-option {
+  position: relative;
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+
+/* O botão de opção de verdade fica invisível por cima do cartão: teclado (setas) e leitores de tela funcionam */
+.theme-option__input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.theme-option__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 12px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.theme-option:hover .theme-option__body {
+  background: var(--color-hover);
+}
+
+.theme-option__input:checked + .theme-option__body {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+}
+
+.theme-option__input:focus-visible + .theme-option__body {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.theme-option__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.theme-option__name {
+  font-weight: 700;
+}
+
+.theme-option__radio {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-text-muted);
+  border-radius: 50%;
+}
+
+.theme-option__input:checked + .theme-option__body .theme-option__radio {
+  border-color: var(--color-primary);
+}
+
+.theme-option__input:checked + .theme-option__body .theme-option__radio::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.theme-option__desc {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Miniatura: usa as variáveis do próprio tema (data-theme), então nunca fica desatualizada */
+.theme-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.theme-preview__bar {
+  width: 40%;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--color-primary);
+}
+
+.theme-preview__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-preview__avatar {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+
+.theme-preview__lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.theme-preview__lines span {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-text);
+}
+
+.theme-preview__lines span + span {
+  width: 65%;
+  background: var(--color-text-muted);
+}
+
+.theme-preview__button {
+  align-self: flex-start;
+  width: 44px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-option__body {
+    transition: none;
+  }
+}
+
+/* Celular muito estreito: um tema embaixo do outro */
+@media (max-width: 340px) {
+  .theme-picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

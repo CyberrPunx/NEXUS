@@ -1,0 +1,696 @@
+/* Engrenagem de Configurações no topo do Perfil (só no celular) */
+.profile-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-md) var(--space-md) 0;
+}
+
+.profile-bar__settings {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--color-text);
+}
+
+.profile-bar__settings:hover {
+  background: var(--color-hover);
+}
+
+.profile-bar__settings:focus-visible {
+  outline: 2px solid var(--color-primary);
+}
+
+/* Tablet e desktop: Configurações já está no menu lateral */
+@media (min-width: 768px) {
+  .profile-bar {
+    display: none;
+  }
+}
+
+/* ---------- Estado da página (carregando / erro) ---------- */
+.profile__status {
+  margin: 0;
+  padding: var(--space-xl) var(--space-md);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.profile__link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile__link-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Cabeçalho: foto, nome, @usuário, botão e números ---------- */
+.profile__header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    'photo identity action'
+    'stats stats stats';
+  align-items: center;
+  gap: var(--space-md) var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile__photo {
+  grid-area: photo;
+  display: flex;
+}
+
+.profile__identity {
+  grid-area: identity;
+  min-width: 0;
+}
+
+.profile__name {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.profile__username {
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.profile__badge {
+  display: inline-block;
+  margin: 8px 0 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(29, 155, 240, 0.16);
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.profile__action {
+  grid-area: action;
+}
+
+.profile__button {
+  min-width: 128px;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.profile__button:hover:not(:disabled) {
+  background: var(--color-inverse-hover);
+}
+
+.profile__button--following {
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.profile__button--following:hover:not(:disabled) {
+  border-color: var(--color-error);
+  background: rgba(255, 82, 82, 0.12);
+  color: var(--color-error);
+}
+
+.profile__button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.profile__button:focus-visible,
+.profile__stat:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.profile__stats {
+  grid-area: stats;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile__stat {
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.profile__stat strong {
+  color: var(--color-text);
+}
+
+button.profile__stat:hover {
+  text-decoration: underline;
+}
+
+.profile__stat--static {
+  cursor: default;
+}
+
+.profile__error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-error);
+  font-size: 0.9rem;
+}
+
+/* ---------- Seções (Sobre mim, Formação, Contato) ---------- */
+.profile-section {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile-section__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 36px;
+}
+
+.profile-section__title {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.profile-section__edit {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -6px -6px -6px 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.profile-section__edit:hover {
+  background: var(--color-hover);
+  color: var(--color-text);
+}
+
+.profile-section__edit:focus-visible {
+  outline: 2px solid var(--color-primary);
+}
+
+.profile-section__empty {
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.profile-text {
+  display: -webkit-box;
+  margin: 2px 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.profile-text--expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+
+.profile-more {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 0;
+  border: none;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-more:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.profile-more:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Contato ---------- */
+.profile-contact {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-contact__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--color-text-muted);
+}
+
+.profile-contact__item svg {
+  flex-shrink: 0;
+}
+
+.profile-contact__link,
+.profile-contact__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-contact__link {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.profile-contact__link:hover {
+  text-decoration: underline;
+}
+
+.profile-contact__link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.profile-contact__text {
+  color: var(--color-text);
+}
+
+/* ---------- Postagens ---------- */
+.profile__posts-title {
+  margin: 0;
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+/* ---------- Janela de seguidores / seguindo ---------- */
+.follow-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.follow-list__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.follow-list__who {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+
+.follow-list__name,
+.follow-list__username,
+.follow-list__role {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.follow-list__name {
+  font-weight: 700;
+}
+
+.follow-list__username {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.follow-list__role {
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.follow-list__follow {
+  flex-shrink: 0;
+  min-width: 96px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.follow-list__follow:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.follow-list__follow.is-following {
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.follow-list__follow.is-following:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+.follow-list__follow:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.follow-list__follow:focus-visible,
+.follow-list__more:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.follow-list__message {
+  margin: 0;
+  padding: var(--space-md) 0;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.follow-list__error {
+  margin: 8px 0 0;
+  color: var(--color-error);
+  font-size: 0.9rem;
+}
+
+.follow-list__footer {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-md);
+}
+
+.follow-list__more {
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.follow-list__more:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+/* ---------- Janela de edição ---------- */
+.profile-edit {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.profile-edit__photo {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.profile-edit__avatar {
+  width: 96px;
+  height: 96px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.profile-edit__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-edit__photo-actions,
+.profile-edit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.profile-edit__actions {
+  justify-content: stretch;
+}
+
+.profile-edit__actions > * {
+  flex: 1;
+}
+
+.profile-edit__field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.profile-edit__field label,
+.profile-edit__links legend {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.profile-edit__field input,
+.profile-edit__field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.profile-edit__field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.profile-edit__field input::placeholder {
+  color: var(--color-placeholder);
+}
+
+.profile-edit__field input:focus,
+.profile-edit__field textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background: var(--color-surface-focus);
+}
+
+.profile-edit__field [aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.profile-edit__counter {
+  margin: 0;
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.profile-edit__error {
+  margin: 0;
+  color: var(--color-error);
+  font-size: 0.9rem;
+}
+
+.profile-edit__hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.profile-edit__links {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.profile-edit__links legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.profile-edit__link-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: start;
+  gap: 10px;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile-edit__icon-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-top: 26px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.profile-edit__icon-button:hover:not(:disabled) {
+  background: rgba(255, 82, 82, 0.12);
+  color: var(--color-error);
+}
+
+.profile-edit__add {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px dashed var(--color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-edit__add:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+.profile-edit__submit,
+.profile-edit__secondary {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-edit__submit {
+  border: none;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.profile-edit__submit:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.profile-edit__secondary {
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.profile-edit__secondary:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+.profile-edit__submit:disabled,
+.profile-edit__secondary:disabled,
+.profile-edit__add:disabled,
+.profile-edit__icon-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.profile-edit__submit:focus-visible,
+.profile-edit__secondary:focus-visible,
+.profile-edit__add:focus-visible,
+.profile-edit__icon-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 599px) {
+  .profile__header {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'photo identity'
+      'action action'
+      'stats stats';
+    gap: var(--space-md);
+  }
+
+  .profile__action .profile__button {
+    width: 100%;
+  }
+
+  .profile__action {
+    width: 100%;
+  }
+
+  .profile__name {
+    font-size: 1.35rem;
+  }
+
+  .profile-edit__link-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .profile-edit__link-row > .profile-edit__field {
+    grid-column: 1;
+  }
+
+  .profile-edit__icon-button {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 26px;
+  }
+}

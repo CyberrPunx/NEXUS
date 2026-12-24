@@ -1,0 +1,13 @@
+.search-page {
+  padding: var(--space-lg) var(--space-md);
+}
+
+.search-page__title {
+  margin: 0 0 var(--space-md);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.search-page__content {
+  margin-top: var(--space-md);
+}

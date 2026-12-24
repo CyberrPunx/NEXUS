@@ -1,0 +1,9 @@
+.saved__bar {
+  padding: 14px var(--space-md);
+}
+
+.saved__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}

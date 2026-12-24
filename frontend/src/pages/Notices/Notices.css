@@ -1,0 +1,9 @@
+.notices__bar {
+  padding: 14px var(--space-md);
+}
+
+.notices__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}

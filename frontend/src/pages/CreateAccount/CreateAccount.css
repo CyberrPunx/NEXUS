@@ -1,0 +1,12 @@
+/* Duas colunas no desktop/tablet; uma coluna no celular. */
+.create-account__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-md);
+}
+
+@media (max-width: 520px) {
+    .create-account__row {
+        grid-template-columns: 1fr;
+    }
+}

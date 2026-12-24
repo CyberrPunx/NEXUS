@@ -1,0 +1,57 @@
+/* Configurações > Conta e segurança */
+
+.account {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.account__card {
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.account__card-title {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.account__card-text {
+  margin: 0 0 var(--space-md);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.account__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.account__form .settings-notice {
+  margin: 0;
+}
+
+/* Desativar conta: destaque discreto em vermelho (a ação é reversível, mas desconecta a pessoa) */
+.account__card--danger {
+  border-color: var(--color-error);
+}
+
+.account__card-text--flush {
+  margin-bottom: 0;
+}
+
+.settings-btn.settings-btn--danger {
+  background: transparent;
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.settings-btn.settings-btn--danger:hover:not(:disabled) {
+  background: var(--color-error);
+  color: var(--color-on-error); /* texto escuro: branco sobre o rosa do erro não tem contraste suficiente */
+}

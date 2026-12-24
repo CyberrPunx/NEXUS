@@ -1,0 +1,174 @@
+/* Administração > Histórico de moderação */
+
+.adminhistory__intro {
+  margin: 0 0 var(--space-md);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.adminhistory__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.adminhistory__filter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 160px;
+}
+
+.adminhistory__label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.adminhistory__input {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.adminhistory__input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
+  background: var(--color-surface-focus);
+}
+
+.adminhistory__status {
+  margin: var(--space-md) 0 0;
+  color: var(--color-text-muted);
+}
+
+.adminhistory__results--loading {
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+.adminhistory__count {
+  margin: 0 0 var(--space-md);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.adminhistory__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adminhistory__item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.adminhistory__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.adminhistory__badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.adminhistory__badge--suspender {
+  background: rgba(244, 67, 54, 0.2);
+  color: var(--color-error);
+}
+
+.adminhistory__badge--reativar {
+  background: rgba(46, 160, 67, 0.2);
+  color: var(--color-success);
+}
+
+.adminhistory__date {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.adminhistory__target {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.adminhistory__target-line {
+  margin: 0;
+}
+
+.adminhistory__kind {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.adminhistory__excerpt {
+  margin: 4px 0 0;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+.adminhistory__open {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.adminhistory__open:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.adminhistory__by {
+  margin: 8px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.adminhistory__reason {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--color-border);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--color-surface);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.adminhistory__hint {
+  margin: var(--space-md) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.adminhistory__pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: var(--space-md);
+}
+
+.adminhistory__pager-text {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}

@@ -1,0 +1,156 @@
+/* Administração > Administradores */
+
+.admins__intro {
+  margin: 0 0 var(--space-md);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.admins__status {
+  margin: var(--space-md) 0 0;
+  color: var(--color-text-muted);
+}
+
+.admins__error {
+  margin-top: var(--space-md);
+}
+
+.admins__list-section {
+  margin-top: var(--space-xl);
+}
+
+.admins__list-title {
+  margin: 0 0 var(--space-md);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.admins__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admins__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admins__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admins__banner {
+  margin-bottom: var(--space-md);
+}
+
+.admins__banner:focus {
+  outline: none;
+}
+
+.admins__banner:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.admins__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.admins__you {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.admins__meta {
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+/* Selos de situação (Principal / Desativada) */
+.admins__badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.admins__badge--main {
+  background: rgba(29, 155, 240, 0.2);
+  color: var(--color-primary);
+}
+
+.admins__badge--off {
+  background: rgba(244, 67, 54, 0.2);
+  color: var(--color-error);
+}
+
+.admins__item > .settings-btn {
+  flex-shrink: 0;
+}
+
+.settings-btn.admins__danger {
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+/* Formulário */
+.admins__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.admins__form-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.admins__form .settings-notice {
+  margin: 0;
+}
+
+/* Dois campos lado a lado quando há espaço; um embaixo do outro em telas estreitas */
+.admins__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+}
+
+.admins__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Celular: botão embaixo das informações, para o nome não ficar espremido */
+@media (max-width: 520px) {
+  .admins__item {
+    flex-wrap: wrap;
+  }
+
+  .admins__info {
+    flex-basis: calc(100% - 58px);
+  }
+
+  .admins__item > .settings-btn {
+    margin-left: 58px;
+  }
+}

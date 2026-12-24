@@ -1,0 +1,159 @@
+.login-page {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  background-color: var(--color-bg);
+  background-image: linear-gradient(var(--color-login-overlay), var(--color-login-overlay)),
+    url('../../assets/images/login_bg.jfif');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.login-card {
+  display: flex;
+  width: min(100%, 900px);
+  min-height: 520px; /* min-height (e não height fixa): cresce se precisar */
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--color-glass);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+  animation: login-card-in 1.2s ease both;
+}
+
+/* ---------- Lado esquerdo ---------- */
+.login-card__brand {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+  padding: 40px 20px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(29, 155, 240, 0.2), var(--color-glass-shade));
+}
+
+.login-card__welcome {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--color-text-soft);
+}
+
+.login-card__slogan {
+  color: var(--color-text-muted);
+}
+
+/* ---------- Lado direito ---------- */
+.login-card__content {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 60px;
+}
+
+.login-card__title {
+  margin-bottom: var(--space-xl);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.login-card__error {
+  margin-bottom: var(--space-md);
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 82, 82, 0.15);
+  color: var(--color-error);
+  font-size: 0.9rem;
+}
+
+.login-card__link-row {
+  margin-top: var(--space-lg);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.login-card__link-row a {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.login-card__link-row a:hover,
+.login-card__link-row a:focus-visible {
+  text-decoration: underline;
+}
+
+.login-card__footer {
+  margin-top: var(--space-xl);
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+@keyframes login-card-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Tablet (até 900px): empilha ---------- */
+@media (max-width: 900px) {
+  .login-card {
+    flex-direction: column;
+    max-width: 500px;
+  }
+
+  .login-card__brand {
+    padding: 32px 30px;
+  }
+
+  .login-card__content {
+    padding: 32px 30px;
+  }
+
+  .login-card__title {
+    text-align: center;
+  }
+}
+
+/* ---------- Celular (até 480px) ---------- */
+@media (max-width: 480px) {
+  .login-page {
+    padding: var(--space-md);
+  }
+
+  .login-card {
+    border-radius: var(--radius-lg);
+  }
+
+  .login-card__brand {
+    padding: 24px 15px;
+    gap: var(--space-md);
+  }
+
+  .login-card__welcome {
+    font-size: 1.1rem;
+  }
+
+  .login-card__content {
+    padding: 24px 20px;
+  }
+
+  .login-card__title {
+    font-size: 1.6rem;
+    margin-bottom: var(--space-lg);
+  }
+
+  .login-card__link-row {
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-card {
+    animation: none;
+  }
+}

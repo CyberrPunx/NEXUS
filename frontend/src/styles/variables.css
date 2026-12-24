@@ -1,0 +1,143 @@
+/* ---------------------------------------------------------------------------
+   TEMAS (escuro e claro)
+
+   Todas as cores do sistema vêm das variáveis abaixo; nenhum CSS usa cor fixa para texto,
+   fundo ou borda. Trocar o tema é só trocar o valor delas:
+
+   - Escuro (padrão): vale em todo o documento (:root) e em qualquer elemento com
+     data-theme="dark".
+   - Claro: vale em elementos com data-theme="light". Quem escolhe é o utils/theme.js, que
+     coloca o atributo no <html>. Como o seletor aceita QUALQUER elemento, a tela
+     Configurações > Aparência mostra uma miniatura de cada tema só com data-theme.
+
+   Para ajustar uma cor de um tema, mude só o bloco dele. Para criar uma cor nova, defina-a
+   nos DOIS blocos. As cores decorativas que servem nos dois temas (brilhos azuis do logo,
+   sombras, tons translúcidos de azul/vermelho/verde nos selos) ficam fora daqui.
+   --------------------------------------------------------------------------- */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark; /* barras de rolagem, calendário e campos nativos escuros */
+
+  /* Cores */
+  --color-primary: #1d9bf0;
+  --color-primary-hover: #1a8cd8;
+  --color-bg: #031a30; /* fundo da página (era --color-bg) */
+  --color-text: #ffffff;
+  --color-text-muted: #b0bec5;
+  --color-text-soft: #cfd8dc; /* texto de apoio, entre o normal e o suave */
+  --color-placeholder: #aaaaaa;
+  --color-surface: rgba(255, 255, 255, 0.1);
+  --color-surface-focus: rgba(255, 255, 255, 0.15);
+  --color-surface-modal: rgba(6, 24, 44, 0.96);
+  --color-error: #ff8a80;
+  --color-success: #81c784;
+
+  /* Páginas internas (depois do login) */
+  --color-border: rgba(255, 255, 255, 0.14);
+  --color-hover: rgba(255, 255, 255, 0.08);
+  --color-nav-bg: rgba(3, 26, 48, 0.88);
+  --color-card: rgba(255, 255, 255, 0.05);
+
+  /* Texto e contornos sobre fundos coloridos */
+  --color-on-primary: #ffffff; /* texto sobre botão/selo azul */
+  --color-on-primary-alt: #04121f; /* texto dos botões azuis das janelas de confirmação */
+  --color-on-error: #3a0b07; /* texto sobre botão vermelho */
+  --color-error-hover: #ff9d94; /* botão vermelho com o mouse em cima */
+  --color-focus-ring: #ffffff; /* contorno de foco ao redor de botões azuis */
+  --color-accent-text: #90caf9; /* texto sobre fundo azul translúcido */
+
+  /* Botão "invertido" (Seguir): contrasta com o fundo da página */
+  --color-inverse: #ffffff;
+  --color-inverse-hover: #e3ecf3;
+  --color-on-inverse: #031a30;
+
+  /* Fundo do Nexus: a imagem de ondas azuis é a mesma nos dois temas; estas camadas
+     decidem o quanto ela aparece por baixo do conteúdo. */
+  --color-bg-overlay: rgba(3, 26, 48, 0.78); /* camada sobre a imagem nas páginas internas */
+  --color-main-panel: rgba(3, 26, 48, 0.45); /* painel atrás das postagens (tablet/desktop) */
+  --color-login-overlay: transparent; /* camada sobre a imagem no Login e no Cadastro */
+  --color-glass: rgba(0, 0, 0, 0.6); /* cartão de vidro do Login/Cadastro */
+  --color-glass-shade: rgba(0, 0, 0, 0.3); /* sombra do degradê do painel da marca */
+
+  --color-switch-off: rgba(255, 255, 255, 0.28); /* trilho do interruptor desligado */
+
+  /* Sombras de elementos que flutuam sobre a página (mais leves no tema claro) */
+  --shadow-popover: 0 8px 28px rgba(0, 0, 0, 0.55); /* menus (⋯) */
+  --shadow-fab: 0 6px 18px rgba(0, 0, 0, 0.45); /* botão flutuante de postar */
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Cores: o mesmo azul do Nexus, mais escuro para o texto azul passar de 4,5:1 sobre o claro */
+  --color-primary: #0a62a3;
+  --color-primary-hover: #084e84;
+  --color-bg: #f1f6fb;
+  --color-text: #0b2239;
+  --color-text-muted: #435a70;
+  --color-text-soft: #2f4a63;
+  --color-placeholder: #52677b;
+  --color-surface: rgba(11, 34, 57, 0.07);
+  --color-surface-focus: rgba(11, 34, 57, 0.11);
+  --color-surface-modal: rgba(255, 255, 255, 0.98);
+  --color-error: #b71c1c;
+  --color-success: #215c27;
+
+  --color-border: rgba(11, 34, 57, 0.18);
+  --color-hover: rgba(11, 34, 57, 0.06);
+  --color-nav-bg: rgba(241, 246, 251, 0.92);
+  --color-card: rgba(11, 34, 57, 0.04);
+
+  --color-on-primary: #ffffff;
+  --color-on-primary-alt: #ffffff;
+  --color-on-error: #ffffff;
+  --color-error-hover: #8e1515;
+  --color-focus-ring: #0b2239;
+  --color-accent-text: #0a5a96;
+
+  --color-inverse: #0b2239;
+  --color-inverse-hover: #1d3d5c;
+  --color-on-inverse: #ffffff;
+
+  --color-bg-overlay: rgba(241, 246, 251, 0.94);
+  --color-main-panel: rgba(255, 255, 255, 0.55);
+  --color-login-overlay: rgba(241, 246, 251, 0.78);
+  --color-glass: rgba(255, 255, 255, 0.8);
+  --color-glass-shade: rgba(255, 255, 255, 0.3);
+
+  --color-switch-off: rgba(11, 34, 57, 0.3);
+
+  --shadow-popover: 0 8px 28px rgba(11, 34, 57, 0.22);
+  --shadow-fab: 0 6px 18px rgba(11, 34, 57, 0.3);
+}
+
+/* Medidas, camadas e tipografia: iguais nos dois temas */
+:root {
+  /* Espaçamento */
+  --space-md: 1rem;
+  --space-lg: 1.25rem;
+  --space-xl: 2rem;
+
+  /* Bordas */
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Medidas do layout interno */
+  --header-height: 60px; /* cabeçalho (celular) */
+  --bottom-nav-height: 60px; /* menu inferior (celular) */
+  --sidebar-width-tablet: 84px;
+  --sidebar-width-desktop: 250px;
+
+  /* Camadas (z-index). Os widgets de acessibilidade (VLibras/Seeb) devem ficar ACIMA
+     do modal para continuarem clicáveis; se algum ficar escondido, aumente os deles
+     ou reduza este valor. Os menus ficam ABAIXO do modal. */
+  --z-header: 50;
+  --z-nav: 60;
+  --z-fab: 70;
+  --z-modal: 1000;
+
+  /* Tipografia */
+  --font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}

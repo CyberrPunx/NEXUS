@@ -1,0 +1,163 @@
+/* Administração > Postagens suspensas */
+
+.adminposts__intro {
+  margin: 0 0 var(--space-md);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.adminposts__banner {
+  margin-bottom: var(--space-md);
+}
+
+.adminposts__banner:focus {
+  outline: none;
+}
+
+.adminposts__banner:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.adminposts__status {
+  margin: var(--space-md) 0 0;
+  color: var(--color-text-muted);
+}
+
+.adminposts__results--loading {
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+.adminposts__count {
+  margin: 0 0 var(--space-md);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.adminposts__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adminposts__item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.adminposts__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.adminposts__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.adminposts__name {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.adminposts__meta {
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.adminposts__row > .settings-btn {
+  flex-shrink: 0;
+}
+
+/* Trecho da postagem (alinhado com o texto: avatar 44 + espaço 14) */
+.adminposts__content {
+  margin: 10px 0 0 58px;
+}
+
+.adminposts__title {
+  margin: 0 0 4px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.adminposts__text {
+  margin: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.adminposts__thumb {
+  display: block;
+  max-width: 100%;
+  max-height: 160px;
+  margin-top: 8px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.adminposts__open {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.adminposts__open:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Motivo da suspensão atual */
+.adminposts__suspension {
+  margin: 10px 0 0 58px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--color-error);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--color-surface);
+}
+
+.adminposts__suspension-meta {
+  margin: 0 0 4px;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.adminposts__reason {
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.adminposts__pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: var(--space-md);
+}
+
+.adminposts__pager-text {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Celular: o trecho e o motivo ocupam a largura toda (sem o recuo do avatar) */
+@media (max-width: 480px) {
+  .adminposts__row {
+    flex-wrap: wrap;
+  }
+
+  .adminposts__content,
+  .adminposts__suspension {
+    margin-left: 0;
+  }
+}
