@@ -1,0 +1,144 @@
+.who {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+  overflow: hidden;
+}
+
+.who__title {
+  margin: 0;
+  padding: var(--space-md) var(--space-md) 6px;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.who__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.who__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px var(--space-md);
+}
+
+.who__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.who__name,
+.who__username,
+.who__role {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.who__name {
+  font-weight: 700;
+}
+
+.who__username {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.who__role {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.who__follow {
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.who__follow:hover:not(:disabled) {
+  background: var(--color-inverse-hover);
+}
+
+.who__follow--following {
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.who__follow--following:hover:not(:disabled) {
+  border-color: var(--color-error);
+  background: rgba(255, 82, 82, 0.12);
+  color: var(--color-error);
+}
+
+.who__follow:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.who__follow:focus-visible,
+.who__more:focus-visible,
+.who__link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.who__message {
+  margin: 0;
+  padding: 8px var(--space-md) var(--space-md);
+  color: var(--color-text-muted);
+}
+
+.who__message p {
+  margin: 0 0 6px;
+}
+
+.who__message--error {
+  color: var(--color-error);
+}
+
+.who__link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.who__more {
+  display: block;
+  width: 100%;
+  padding: var(--space-md);
+  border: none;
+  border-top: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.who__more:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+.who__more:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}

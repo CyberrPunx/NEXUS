@@ -1,0 +1,17 @@
+.empty-state {
+  padding: 48px var(--space-lg);
+  text-align: center;
+}
+
+.empty-state__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.empty-state__text {
+  margin: 0 auto;
+  max-width: 34ch;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}

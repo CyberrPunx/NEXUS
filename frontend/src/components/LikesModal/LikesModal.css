@@ -1,0 +1,112 @@
+.likes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.likes__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.likes__who {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+
+.likes__name,
+.likes__username {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.likes__name {
+  font-weight: 700;
+}
+
+.likes__username {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.likes__follow {
+  flex-shrink: 0;
+  min-width: 96px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.likes__follow:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.likes__follow.is-following {
+  border-color: var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+}
+
+.likes__follow.is-following:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+.likes__follow:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.likes__follow:focus-visible,
+.likes__more:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.likes__message {
+  margin: 0;
+  padding: var(--space-lg) 0;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.likes__message p {
+  margin: 0 0 12px;
+}
+
+.likes__error {
+  margin: 0 0 8px;
+  color: var(--color-error);
+  font-size: 0.9rem;
+}
+
+.likes__footer {
+  padding: 8px 0 4px;
+  text-align: center;
+}
+
+.likes__more {
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.likes__more:hover:not(:disabled) {
+  background: var(--color-hover);
+}

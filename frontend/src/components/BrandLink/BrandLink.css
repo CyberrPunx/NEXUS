@@ -1,0 +1,22 @@
+/* A largura vem de --brand-width (definida por quem usa); o Logo ocupa 100% dela
+   e sem a animação grande de entrada das telas de login. */
+.brand-link {
+  display: block;
+  width: var(--brand-width, 56px);
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+}
+
+.brand-link .logo {
+  width: 100%;
+  animation: none;
+}
+
+.brand-link .logo__img {
+  filter: drop-shadow(0 0 8px rgba(29, 155, 240, 0.45));
+}
+
+.brand-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}

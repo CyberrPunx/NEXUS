@@ -1,0 +1,17 @@
+.plan-menu__icon {
+  color: var(--color-primary);
+}
+
+/* Nome do plano atual ao lado do rótulo (mesmo formato do selo "Em breve", na cor principal) */
+.plan-menu__chip {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(29, 155, 240, 0.2);
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}

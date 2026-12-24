@@ -1,0 +1,39 @@
+/* Link para o perfil: não muda a aparência do texto; só sublinha ao passar o mouse. */
+.profile-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.profile-link:hover {
+  text-decoration: underline;
+}
+
+.profile-link--off,
+.profile-link--off:hover {
+  cursor: default;
+  text-decoration: none;
+}
+
+.profile-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Foto: círculo clicável, sem sublinhado e com leve destaque ao passar o mouse. */
+.profile-link--avatar {
+  flex-shrink: 0;
+  display: inline-flex;
+  border-radius: 50%;
+}
+
+.profile-link--avatar:hover {
+  text-decoration: none;
+  opacity: 0.88;
+}
+
+/* Dentro de postagens e comentários a foto fica no topo (o link não estica até o fim do cartão). */
+.post > .profile-link--avatar,
+.comment > .profile-link--avatar {
+  align-self: flex-start;
+}

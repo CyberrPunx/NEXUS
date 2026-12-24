@@ -1,0 +1,52 @@
+.rule-modal__text {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  white-space: pre-wrap; /* respeita as quebras de linha escritas pelo administrador */
+  overflow-wrap: anywhere;
+}
+
+.rule-modal__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: var(--space-lg);
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.rule-modal__check input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.rule-modal__check input:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.rule-modal__notice,
+.rule-modal__error {
+  margin-bottom: var(--space-md);
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+}
+
+.rule-modal__error {
+  margin-top: var(--space-md);
+  margin-bottom: 0;
+  background: rgba(255, 82, 82, 0.15);
+  color: var(--color-error);
+}
+
+.rule-modal__notice {
+  background: rgba(29, 155, 240, 0.15);
+  color: var(--color-accent-text);
+}

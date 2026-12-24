@@ -1,0 +1,170 @@
+.plans__intro {
+  margin: 0 0 var(--space-md);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.plans__intro strong {
+  color: var(--color-text);
+}
+
+/* Dois planos lado a lado quando há espaço; um embaixo do outro em telas estreitas */
+.plans__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-md);
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+}
+
+/* Plano atual: contorno e brilho na cor principal */
+.plan--current {
+  border: 2px solid var(--color-primary);
+  padding: calc(var(--space-md) - 1px);
+  background: linear-gradient(180deg, rgba(29, 155, 240, 0.16), rgba(29, 155, 240, 0.04));
+  box-shadow: 0 0 24px rgba(29, 155, 240, 0.18);
+}
+
+.plan__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.plan__icon {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.plan__name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Etiqueta sobre a borda de cima: não ocupa espaço no cartão, então os dois ficam alinhados */
+.plan__current {
+  position: absolute;
+  top: -13px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.plan__price-label {
+  margin: var(--space-md) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.plan__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  margin: 0;
+}
+
+.plan__amount {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.plan__per {
+  color: var(--color-text-muted);
+}
+
+.plan__features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: var(--space-md) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan__feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.4;
+}
+
+.plan__feature-icon {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+/* Faixa do plano anual, sempre no fim do cartão (os dois cartões ficam alinhados) */
+.plan__annual {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.plan__annual-icon {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.plan__annual-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.plan__annual-title {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.plan__annual-discount {
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.plan__annual-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.plan__annual-price strong {
+  font-size: 1.05rem;
+}
+
+.plan__annual-price span {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}

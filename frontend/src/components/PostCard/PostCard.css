@@ -1,0 +1,278 @@
+.post {
+  --post-like: #f91880; /* rosa do coração curtido */
+  display: flex;
+  gap: 12px;
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.post:hover {
+  background: var(--color-hover);
+}
+
+.post__main {
+  flex: 1;
+  min-width: 0; /* deixa o texto quebrar em vez de empurrar a largura */
+}
+
+/* ---- cabeçalho: nome, @usuário e tempo na mesma linha, e o menu "⋯" no canto ---- */
+.post__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.post__header {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  min-width: 0;
+}
+
+.post__name {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.post__username,
+.post__dot,
+.post__time {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.post__username {
+  flex-shrink: 2;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post__time,
+.post__date {
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.post__time:hover,
+.post__date:hover {
+  text-decoration: underline;
+}
+
+/* ---- conteúdo ---- */
+.post__title {
+  margin: 4px 0 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.post__text {
+  margin: 4px 0 0;
+  line-height: 1.5;
+  white-space: pre-wrap; /* respeita as quebras de linha que a pessoa escreveu */
+  overflow-wrap: anywhere;
+}
+
+.post__media {
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.post__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  min-height: 120px; /* reserva espaço enquanto a imagem carrega */
+  object-fit: cover;
+}
+
+/* A imagem é um botão: clicar (ou Enter/Espaço) abre a visualização ampliada */
+.post__media-button {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: zoom-in;
+}
+
+.post__media-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -4px; /* por dentro: a caixa da imagem corta o que passa da borda */
+}
+
+.post__media-fallback {
+  margin: 0;
+  padding: var(--space-lg);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Data completa (postagem com mais de uma semana): abaixo do último elemento */
+.post__date {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* ---- ações ---- */
+.post__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 400px;
+  margin: 6px 0 0 -8px; /* o recuo compensa a área de toque do primeiro botão */
+}
+
+.post__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.post__action:hover {
+  background: rgba(29, 155, 240, 0.14);
+  color: var(--color-primary);
+}
+
+.post__action--like:hover,
+.post__action--like.is-active {
+  color: var(--post-like);
+}
+
+.post__action--like:hover {
+  background: rgba(249, 24, 128, 0.14);
+}
+
+.post__action--save.is-active,
+.post__action--share.is-active {
+  color: var(--color-primary);
+}
+
+.post__action:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.post__action:disabled {
+  cursor: progress;
+}
+
+.post__error {
+  margin: 4px 0 0;
+  color: var(--color-error);
+  font-size: 0.9rem;
+}
+
+/* ---- modo página da postagem ---- */
+.post--detail {
+  cursor: default;
+}
+
+.post--detail:hover {
+  background: transparent;
+}
+
+.post--detail .post__title {
+  font-size: 1.3rem;
+}
+
+.post--detail .post__text {
+  font-size: 1.08rem;
+}
+
+.post__date--detail {
+  margin: 12px 0 0;
+  display: block;
+}
+
+.post--detail .post__actions {
+  max-width: none;
+  margin-top: 10px;
+  padding-top: 4px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* coração + número ("N curtidas" abre a lista) */
+.post__like-group {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-muted);
+}
+
+.post__like-group .post__action--like {
+  padding-right: 4px;
+}
+
+.post__like-group.is-active {
+  color: var(--post-like);
+}
+
+.post__count {
+  min-width: 28px;
+  min-height: 44px;
+  padding: 0 10px 0 2px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.post__count--zero {
+  display: inline-flex;
+  align-items: center;
+  cursor: default;
+}
+
+button.post__count:hover {
+  text-decoration: underline;
+}
+
+button.post__count:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (max-width: 480px) {
+  .post {
+    gap: 10px;
+    padding: 12px;
+  }
+}

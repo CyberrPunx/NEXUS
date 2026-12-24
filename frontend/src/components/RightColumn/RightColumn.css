@@ -1,0 +1,25 @@
+.right-column {
+  display: none;
+  grid-area: aside;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100dvh;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: 10px 0 var(--space-xl);
+  overflow-y: auto;
+}
+
+/* A busca fica fixa no topo da coluna enquanto as sugestões rolam */
+.right-column__search {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+@media (min-width: 1100px) {
+  .right-column {
+    display: flex;
+  }
+}

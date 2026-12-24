@@ -1,0 +1,99 @@
+.options {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Área de toque de 44px; as margens negativas evitam que o botão aumente a altura da linha. */
+.options__trigger {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -11px -8px -11px 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.options__trigger:hover,
+.options__trigger.is-open {
+  background: rgba(29, 155, 240, 0.14);
+  color: var(--color-primary);
+}
+
+.options__trigger:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
+}
+
+.options__menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: -8px;
+  z-index: 30;
+  min-width: 220px;
+  max-width: min(300px, calc(100vw - 32px));
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-modal);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-popover);
+}
+
+.options__menu--up {
+  top: auto;
+  bottom: calc(100% + 2px);
+}
+
+.options__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.options__item span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.options__item svg {
+  flex-shrink: 0;
+}
+
+.options__item:hover,
+.options__item:focus-visible {
+  background: var(--color-hover);
+  outline: none;
+}
+
+.options__item:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.options__item--danger {
+  color: var(--color-error);
+}
+
+.options__item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

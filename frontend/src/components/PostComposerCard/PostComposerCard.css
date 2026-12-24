@@ -1,0 +1,54 @@
+.composer-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.composer-card__prompt {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: var(--color-placeholder);
+  font: inherit;
+  font-size: 1.15rem;
+  text-align: left;
+  cursor: text;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.composer-card__prompt:focus-visible,
+.composer-card__action:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+.composer-card__action {
+  height: 38px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.composer-card__action:hover {
+  background: var(--color-primary-hover);
+}
+
+/* No celular o botão flutuante já faz isso; sem ele o texto cabe inteiro */
+@media (max-width: 767px) {
+  .composer-card__action {
+    display: none;
+  }
+}

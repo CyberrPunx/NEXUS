@@ -1,0 +1,74 @@
+.comment-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comment {
+  display: flex;
+  gap: 12px;
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.comment__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.comment__error {
+  margin: 4px 0 0;
+  color: var(--color-error);
+  font-size: 0.9rem;
+}
+
+.comment__header {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  min-width: 0;
+}
+
+.comment__name {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.comment__username {
+  flex-shrink: 2;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.comment__username,
+.comment__dot,
+.comment__time {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.comment__time {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.comment__text {
+  margin: 4px 0 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,44 @@
+.tabs {
+  display: flex;
+}
+
+.tabs__tab {
+  position: relative;
+  flex: 1;
+  height: 54px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tabs__tab:hover {
+  background: var(--color-hover);
+}
+
+.tabs__tab:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.tabs__tab[aria-selected='true'] {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+/* Barra azul sob a aba selecionada */
+.tabs__tab[aria-selected='true'] .tabs__label::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 56px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--color-primary);
+  transform: translateX(-50%);
+}

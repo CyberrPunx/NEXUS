@@ -1,0 +1,116 @@
+.dialog__text {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.dialog__form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dialog__label {
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.dialog__textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+.dialog__textarea:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
+  background: var(--color-surface-focus);
+}
+
+.dialog__textarea[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.dialog__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.dialog__help {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.dialog__error {
+  margin: 8px 0 0;
+  color: var(--color-error);
+  font-size: 0.9rem;
+}
+
+.dialog__form .dialog__error {
+  margin: 0;
+}
+
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.dialog__btn {
+  height: 44px;
+  min-width: 110px;
+  padding: 0 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.dialog__btn:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+.dialog__btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.dialog__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dialog__btn--danger {
+  border-color: var(--color-error);
+  background: var(--color-error);
+  color: var(--color-on-error); /* texto escuro: branco sobre o rosa do erro não tem contraste suficiente */
+}
+
+.dialog__btn--danger:hover:not(:disabled) {
+  background: var(--color-error-hover);
+}
+
+.dialog__btn--primary {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary-alt);
+}
+
+.dialog__btn--primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
