@@ -1,0 +1,344 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
+  moduleFormat           = "esm"
+  runtime                = "nodejs"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model aceita_regra {
+  REGRA_COMUNIDADE_idREGRA_COMUNIDADE Int
+  ALUNO_USUARIO_idUSUARIO             Int
+  data                                DateTime         @db.DateTime(0)
+  aluno                               aluno            @relation(fields: [ALUNO_USUARIO_idUSUARIO], references: [USUARIO_idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_ACEITA_REGRA_ALUNO1")
+  regra_comunidade                    regra_comunidade @relation(fields: [REGRA_COMUNIDADE_idREGRA_COMUNIDADE], references: [idREGRA_COMUNIDADE], onDelete: NoAction, onUpdate: NoAction, map: "fk_ACEITA_REGRA_REGRA_COMUNIDADE1")
+
+  @@id([REGRA_COMUNIDADE_idREGRA_COMUNIDADE, ALUNO_USUARIO_idUSUARIO])
+  @@index([ALUNO_USUARIO_idUSUARIO], map: "fk_ACEITA_REGRA_ALUNO1")
+  @@index([REGRA_COMUNIDADE_idREGRA_COMUNIDADE], map: "fk_ACEITA_REGRA_REGRA_COMUNIDADE1_idx")
+}
+
+model adm {
+  USUARIO_idUSUARIO Int                @id
+  nivel             adm_nivel          @default(COMUM)
+  nivel_principal   Int?               @unique(map: "nivel_principal_UNIQUE") @db.TinyInt
+  usuario           usuario            @relation(fields: [USUARIO_idUSUARIO], references: [idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_ADM_USUARIO1")
+  aviso             aviso[]
+  modera_postagem   modera_postagem[]
+  moderar_usuario   moderar_usuario[]
+  regra_comunidade  regra_comunidade[]
+}
+
+model aluno {
+  USUARIO_idUSUARIO Int               @id
+  status            aluno_status
+  aceita_regra      aceita_regra[]
+  usuario           usuario           @relation(fields: [USUARIO_idUSUARIO], references: [idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_ALUNO_USUARIO")
+  moderar_usuario   moderar_usuario[]
+
+  @@index([USUARIO_idUSUARIO], map: "fk_ALUNO_USUARIO_idx")
+}
+
+model aviso {
+  idAVISO               Int                 @id @default(autoincrement())
+  titulo                String?             @db.VarChar(250)
+  conteudo              String?             @db.Text
+  imagem                String?             @db.VarChar(500)
+  data_criacao          DateTime            @db.DateTime(0)
+  status                aviso_status
+  ADM_USUARIO_idUSUARIO Int
+  adm                   adm                 @relation(fields: [ADM_USUARIO_idUSUARIO], references: [USUARIO_idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_AVISO_ADM1")
+  notificacao_aviso     notificacao_aviso[]
+
+  @@index([ADM_USUARIO_idUSUARIO], map: "fk_AVISO_ADM1_idx")
+}
+
+model comentario {
+  idCOMENTARIO           Int                      @id @default(autoincrement())
+  comentario             String                   @db.VarChar(300)
+  data                   DateTime                 @db.DateTime(0)
+  USUARIO_idUSUARIO      Int
+  POSTAGEM_idPOSTAGEM    Int
+  postagem               postagem                 @relation(fields: [POSTAGEM_idPOSTAGEM], references: [idPOSTAGEM], onDelete: Cascade, onUpdate: NoAction, map: "fk_COMENTA_POSTAGEM1")
+  usuario                usuario                  @relation(fields: [USUARIO_idUSUARIO], references: [idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_COMENTA_USUARIO1")
+  notificacao_comentario notificacao_comentario[]
+
+  @@index([POSTAGEM_idPOSTAGEM], map: "fk_COMENTA_POSTAGEM1_idx")
+  @@index([USUARIO_idUSUARIO], map: "fk_COMENTA_USUARIO1")
+}
+
+model contato {
+  idCONTATO         Int     @id @default(autoincrement())
+  email             String? @db.VarChar(250)
+  telefone          String? @db.VarChar(20)
+  USUARIO_idUSUARIO Int     @unique(map: "USUARIO_idUSUARIO_UNIQUE")
+  usuario           usuario @relation(fields: [USUARIO_idUSUARIO], references: [idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_CONTATO_USUARIO1")
+  link              link[]
+
+  @@index([USUARIO_idUSUARIO], map: "fk_CONTATO_USUARIO1_idx")
+}
+
+model curtida {
+  USUARIO_idUSUARIO   Int
+  POSTAGEM_idPOSTAGEM Int
+  data                DateTime              @db.DateTime(0)
+  postagem            postagem              @relation(fields: [POSTAGEM_idPOSTAGEM], references: [idPOSTAGEM], onDelete: Cascade, onUpdate: NoAction, map: "fk_USUARIO_has_POSTAGEM_POSTAGEM1")
+  usuario             usuario               @relation(fields: [USUARIO_idUSUARIO], references: [idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_USUARIO_has_POSTAGEM_USUARIO1")
+  notificacao_curtida notificacao_curtida[]
+
+  @@id([USUARIO_idUSUARIO, POSTAGEM_idPOSTAGEM])
+  @@index([POSTAGEM_idPOSTAGEM], map: "fk_USUARIO_has_POSTAGEM_POSTAGEM1_idx")
+  @@index([USUARIO_idUSUARIO], map: "fk_USUARIO_has_POSTAGEM_USUARIO1_idx")
+}
+
+model link {
+  idLINK            Int     @id @default(autoincrement())
+  titulo_url        String  @db.VarChar(100)
+  url               String  @db.VarChar(2048)
+  CONTATO_idCONTATO Int
+  contato           contato @relation(fields: [CONTATO_idCONTATO], references: [idCONTATO], onDelete: NoAction, onUpdate: NoAction, map: "fk_LINK_CONTATO1")
+
+  @@index([CONTATO_idCONTATO], map: "fk_LINK_CONTATO1_idx")
+}
+
+model modera_postagem {
+  idMODERA_POSTAGEM     Int                  @id @default(autoincrement())
+  data                  DateTime             @db.DateTime(0)
+  acao                  modera_postagem_acao
+  justificativa         String               @db.Text
+  ADM_USUARIO_idUSUARIO Int
+  POSTAGEM_idPOSTAGEM   Int
+  adm                   adm                  @relation(fields: [ADM_USUARIO_idUSUARIO], references: [USUARIO_idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_MODERA_POSTAGEM_ADM1")
+  postagem              postagem             @relation(fields: [POSTAGEM_idPOSTAGEM], references: [idPOSTAGEM], onDelete: Cascade, onUpdate: NoAction, map: "fk_MODERA_POSTAGEM_POSTAGEM1")
+
+  @@index([ADM_USUARIO_idUSUARIO], map: "fk_MODERA_POSTAGEM_ADM1_idx")
+  @@index([POSTAGEM_idPOSTAGEM], map: "fk_MODERA_POSTAGEM_POSTAGEM1_idx")
+}
+
+model moderar_usuario {
+  idMODERAR_USUARIO       Int                  @id @default(autoincrement())
+  justificativa           String               @db.Text
+  data                    DateTime             @db.DateTime(0)
+  acao                    moderar_usuario_acao
+  ADM_USUARIO_idUSUARIO   Int
+  ALUNO_USUARIO_idUSUARIO Int
+  adm                     adm                  @relation(fields: [ADM_USUARIO_idUSUARIO], references: [USUARIO_idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_MODERAR_USUARIO_ADM1")
+  aluno                   aluno                @relation(fields: [ALUNO_USUARIO_idUSUARIO], references: [USUARIO_idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_MODERAR_USUARIO_ALUNO1")
+
+  @@index([ADM_USUARIO_idUSUARIO], map: "fk_MODERAR_USUARIO_ADM1")
+  @@index([ALUNO_USUARIO_idUSUARIO], map: "fk_MODERAR_USUARIO_ALUNO1_idx")
+}
+
+model notificacao {
+  idNOTIFICACAO                                             Int                     @id @default(autoincrement())
+  tipo                                                      notificacao_tipo
+  data                                                      DateTime                @db.DateTime(0)
+  mensagem                                                  String                  @db.VarChar(250)
+  USUARIO_idUSUARIO_NOTIFICADO                              Int
+  USUARIO_idUSUARIO_ATOR                                    Int?
+  usuario_notificacao_USUARIO_idUSUARIO_NOTIFICADOTousuario usuario                 @relation("notificacao_USUARIO_idUSUARIO_NOTIFICADOTousuario", fields: [USUARIO_idUSUARIO_NOTIFICADO], references: [idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_NOTIFICACAO_USUARIO1")
+  usuario_notificacao_USUARIO_idUSUARIO_ATORTousuario       usuario?                @relation("notificacao_USUARIO_idUSUARIO_ATORTousuario", fields: [USUARIO_idUSUARIO_ATOR], references: [idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_NOTIFICACAO_USUARIO2")
+  notificacao_aviso                                         notificacao_aviso?
+  notificacao_comentario                                    notificacao_comentario?
+  notificacao_curtida                                       notificacao_curtida?
+  notificacao_postagem                                      notificacao_postagem?
+  notificacao_seguidor                                      notificacao_seguidor?
+
+  @@index([USUARIO_idUSUARIO_NOTIFICADO], map: "fk_NOTIFICACAO_USUARIO1_idx")
+  @@index([USUARIO_idUSUARIO_ATOR], map: "fk_NOTIFICACAO_USUARIO2_idx")
+}
+
+model notificacao_aviso {
+  NOTIFICACAO_idNOTIFICACAO Int         @id
+  AVISO_idAVISO             Int
+  aviso                     aviso       @relation(fields: [AVISO_idAVISO], references: [idAVISO], onDelete: Cascade, onUpdate: NoAction, map: "fk_NOTIFICACAO_AVISO_AVISO1")
+  notificacao               notificacao @relation(fields: [NOTIFICACAO_idNOTIFICACAO], references: [idNOTIFICACAO], onDelete: NoAction, onUpdate: NoAction, map: "fk_NOTIFICACAO_AVISO_NOTIFICACAO1")
+
+  @@index([AVISO_idAVISO], map: "fk_NOTIFICACAO_AVISO_AVISO1_idx")
+}
+
+model notificacao_comentario {
+  NOTIFICACAO_idNOTIFICACAO Int         @id
+  COMENTARIO_idCOMENTARIO   Int
+  comentario                comentario  @relation(fields: [COMENTARIO_idCOMENTARIO], references: [idCOMENTARIO], onDelete: Cascade, onUpdate: NoAction, map: "fk_NOTIFICACAO_COMENTARIO_COMENTARIO1")
+  notificacao               notificacao @relation(fields: [NOTIFICACAO_idNOTIFICACAO], references: [idNOTIFICACAO], onDelete: NoAction, onUpdate: NoAction, map: "fk_NOTIFICACAO_COMENTARIO_NOTIFICACAO1")
+
+  @@index([COMENTARIO_idCOMENTARIO], map: "fk_NOTIFICACAO_COMENTARIO_COMENTARIO1_idx")
+}
+
+model notificacao_curtida {
+  NOTIFICACAO_idNOTIFICACAO   Int         @id
+  CURTIDA_USUARIO_idUSUARIO   Int
+  CURTIDA_POSTAGEM_idPOSTAGEM Int
+  curtida                     curtida     @relation(fields: [CURTIDA_POSTAGEM_idPOSTAGEM, CURTIDA_USUARIO_idUSUARIO], references: [POSTAGEM_idPOSTAGEM, USUARIO_idUSUARIO], onDelete: Cascade, onUpdate: NoAction, map: "fk_NOTIFICACAO_CURTIDA_CURTIDA1")
+  notificacao                 notificacao @relation(fields: [NOTIFICACAO_idNOTIFICACAO], references: [idNOTIFICACAO], onDelete: NoAction, onUpdate: NoAction, map: "fk_NOTIFICACAO_CURTIDA_NOTIFICACAO1")
+
+  @@index([CURTIDA_POSTAGEM_idPOSTAGEM, CURTIDA_USUARIO_idUSUARIO], map: "fk_NOTIFICACAO_CURTIDA_CURTIDA1_idx")
+  @@index([NOTIFICACAO_idNOTIFICACAO], map: "fk_NOTIFICACAO_CURTIDA_NOTIFICACAO1_idx")
+}
+
+model notificacao_postagem {
+  NOTIFICACAO_idNOTIFICACAO Int         @id
+  POSTAGEM_idPOSTAGEM       Int
+  notificacao               notificacao @relation(fields: [NOTIFICACAO_idNOTIFICACAO], references: [idNOTIFICACAO], onDelete: NoAction, onUpdate: NoAction, map: "fk_NOTIFICACAO_POSTAGEM_NOTIFICACAO1")
+  postagem                  postagem    @relation(fields: [POSTAGEM_idPOSTAGEM], references: [idPOSTAGEM], onDelete: Cascade, onUpdate: NoAction, map: "fk_NOTIFICACAO_POSTAGEM_POSTAGEM1")
+
+  @@index([POSTAGEM_idPOSTAGEM], map: "fk_NOTIFICACAO_POSTAGEM_POSTAGEM1_idx")
+}
+
+model notificacao_seguidor {
+  NOTIFICACAO_idNOTIFICACAO            Int              @id
+  USUARIO_SEGUINDO_USUARIO_id_seguidor Int
+  USUARIO_SEGUINDO_USUARIO_id_seguido  Int
+  notificacao                          notificacao      @relation(fields: [NOTIFICACAO_idNOTIFICACAO], references: [idNOTIFICACAO], onDelete: NoAction, onUpdate: NoAction, map: "fk_NOTIFICACAO_SEGUIDOR_NOTIFICACAO1")
+  usuario_seguindo                     usuario_seguindo @relation(fields: [USUARIO_SEGUINDO_USUARIO_id_seguidor, USUARIO_SEGUINDO_USUARIO_id_seguido], references: [USUARIO_id_seguidor, USUARIO_id_seguido], onDelete: Cascade, onUpdate: NoAction, map: "fk_NOTIFICACAO_SEGUIDOR_USUARIO_SEGUINDO1")
+
+  @@index([USUARIO_SEGUINDO_USUARIO_id_seguidor, USUARIO_SEGUINDO_USUARIO_id_seguido], map: "fk_NOTIFICACAO_SEGUIDOR_USUARIO_SEGUINDO1_idx")
+}
+
+model postagem {
+  idPOSTAGEM           Int                    @id @default(autoincrement())
+  titulo               String?                @db.VarChar(200)
+  conteudo             String?                @db.VarChar(800)
+  imagem               String?                @db.VarChar(500)
+  data_criacao         DateTime               @db.DateTime(0)
+  status               postagem_status
+  USUARIO_idUSUARIO    Int
+  comentario           comentario[]
+  curtida              curtida[]
+  modera_postagem      modera_postagem[]
+  notificacao_postagem notificacao_postagem[]
+  usuario              usuario                @relation(fields: [USUARIO_idUSUARIO], references: [idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_POSTAGEM_USUARIO1")
+  salva_postagem       salva_postagem[]
+
+  @@index([USUARIO_idUSUARIO], map: "fk_POSTAGEM_USUARIO1_idx")
+}
+
+model regra_comunidade {
+  idREGRA_COMUNIDADE    Int            @id @default(autoincrement())
+  texto_regra           String         @db.Text
+  data                  DateTime       @db.DateTime(0)
+  ADM_USUARIO_idUSUARIO Int
+  aceita_regra          aceita_regra[]
+  adm                   adm            @relation(fields: [ADM_USUARIO_idUSUARIO], references: [USUARIO_idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_REGRA_COMUNIDADE_ADM1")
+
+  @@index([ADM_USUARIO_idUSUARIO], map: "fk_REGRA_COMUNIDADE_ADM1_idx")
+}
+
+model salva_postagem {
+  USUARIO_idUSUARIO   Int
+  POSTAGEM_idPOSTAGEM Int
+  postagem            postagem @relation(fields: [POSTAGEM_idPOSTAGEM], references: [idPOSTAGEM], onDelete: Cascade, onUpdate: NoAction, map: "fk_SALVA_POSTAGEM_POSTAGEM1")
+  usuario             usuario  @relation(fields: [USUARIO_idUSUARIO], references: [idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_SALVA_POSTAGEM_USUARIO1")
+
+  @@id([USUARIO_idUSUARIO, POSTAGEM_idPOSTAGEM])
+  @@index([POSTAGEM_idPOSTAGEM], map: "fk_SALVA_POSTAGEM_POSTAGEM1_idx")
+}
+
+model usuario {
+  idUSUARIO                                                      Int                  @id @default(autoincrement())
+  nome                                                           String               @db.VarChar(150)
+  sobrenome                                                      String               @db.VarChar(200)
+  cpf                                                            String               @db.VarChar(255)
+  cpf_hmac                                                       String               @unique(map: "cpf_hmac_UNIQUE") @db.Char(64)
+  username                                                       String               @unique(map: "username_UNIQUE") @db.VarChar(30)
+  data_nascimento                                                DateTime             @db.Date
+  email                                                          String               @unique(map: "email_UNIQUE") @db.VarChar(250)
+  senha                                                          String               @db.VarChar(255)
+  imagem                                                         String?              @db.VarChar(500)
+  sobre_mim                                                      String?              @db.Text
+  formacao                                                       String?              @db.Text
+  tipo_usuario                                                   usuario_tipo_usuario
+  status_conta                                                   usuario_status_conta @default(ATIVA)
+  adm                                                            adm?
+  aluno                                                          aluno?
+  comentario                                                     comentario[]
+  contato                                                        contato?
+  curtida                                                        curtida[]
+  notificacao_notificacao_USUARIO_idUSUARIO_NOTIFICADOTousuario  notificacao[]        @relation("notificacao_USUARIO_idUSUARIO_NOTIFICADOTousuario")
+  notificacao_notificacao_USUARIO_idUSUARIO_ATORTousuario        notificacao[]        @relation("notificacao_USUARIO_idUSUARIO_ATORTousuario")
+  postagem                                                       postagem[]
+  salva_postagem                                                 salva_postagem[]
+  usuario_seguindo_usuario_seguindo_USUARIO_id_seguidorTousuario usuario_seguindo[]   @relation("usuario_seguindo_USUARIO_id_seguidorTousuario")
+  usuario_seguindo_usuario_seguindo_USUARIO_id_seguidoTousuario  usuario_seguindo[]   @relation("usuario_seguindo_USUARIO_id_seguidoTousuario")
+}
+
+model usuario_notificacao {
+  USUARIO_SEGUINDO_USUARIO_id_seguidor Int
+  USUARIO_SEGUINDO_USUARIO_id_seguido  Int
+  notificacao                          usuario_notificacao_notificacao
+  usuario_seguindo                     usuario_seguindo                @relation(fields: [USUARIO_SEGUINDO_USUARIO_id_seguidor, USUARIO_SEGUINDO_USUARIO_id_seguido], references: [USUARIO_id_seguidor, USUARIO_id_seguido], onDelete: Cascade, onUpdate: NoAction, map: "fk_USUARIO_NOTIFICACAO_USUARIO_SEGUINDO1")
+
+  @@id([USUARIO_SEGUINDO_USUARIO_id_seguidor, USUARIO_SEGUINDO_USUARIO_id_seguido])
+}
+
+model usuario_seguindo {
+  USUARIO_id_seguidor                                   Int
+  USUARIO_id_seguido                                    Int
+  data                                                  DateTime               @db.DateTime(0)
+  notificacao_seguidor                                  notificacao_seguidor[]
+  usuario_notificacao                                   usuario_notificacao?
+  usuario_usuario_seguindo_USUARIO_id_seguidorTousuario usuario                @relation("usuario_seguindo_USUARIO_id_seguidorTousuario", fields: [USUARIO_id_seguidor], references: [idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_USUARIO_SEGUINDO_USUARIO1")
+  usuario_usuario_seguindo_USUARIO_id_seguidoTousuario  usuario                @relation("usuario_seguindo_USUARIO_id_seguidoTousuario", fields: [USUARIO_id_seguido], references: [idUSUARIO], onDelete: NoAction, onUpdate: NoAction, map: "fk_USUARIO_SEGUINDO_USUARIO2")
+
+  @@id([USUARIO_id_seguidor, USUARIO_id_seguido])
+  @@index([USUARIO_id_seguido], map: "fk_USUARIO_SEGUINDO_USUARIO2_idx")
+}
+
+enum aluno_status {
+  ATIVO
+  SUSPENSO
+}
+
+enum notificacao_tipo {
+  CURTIDA_POST
+  COMENTARIO_POST
+  NOVO_SEGUIDOR
+  AVISO_POST
+  POST_USUARIO_SEGUIDO
+}
+
+enum usuario_notificacao_notificacao {
+  LIGADO
+  DESATIVADO
+}
+
+enum aviso_status {
+  DISPONIVEL
+  SUSPENSA
+}
+
+enum postagem_status {
+  DISPONIVEL
+  SUSPENSA
+}
+
+enum usuario_tipo_usuario {
+  ADM
+  ALUNO
+}
+
+enum moderar_usuario_acao {
+  SUSPENDER
+  REATIVAR
+}
+
+enum modera_postagem_acao {
+  SUSPENDER
+  REATIVAR
+}
+
+enum usuario_status_conta {
+  ATIVA
+  DESATIVADA
+}
+
+enum adm_nivel {
+  PRINCIPAL
+  COMUM
+}
