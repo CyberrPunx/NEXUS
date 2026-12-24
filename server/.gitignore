@@ -1,0 +1,12 @@
+
+# Dependencies
+node_modules/
+
+# Private credentials
+.env
+
+# Generated Prisma client
+src/generated/
+
+# Private user uploads
+uploads/
